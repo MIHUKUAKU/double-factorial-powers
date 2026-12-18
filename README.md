@@ -1,10 +1,10 @@
 # Perfect powers adjacent to double factorials
 
-**Yukun Hu · Research preprint · Draft 18 · 18 December 2026**
+**Yukun Hu · Research preprint · Draft 19 · 18 December 2026**
 
-[Zenodo DOI 10.5281/zenodo.25378090](https://doi.org/10.5281/zenodo.25378090) · [Lean theorem](lean/DoubleFactorial/Classification.lean) · [Axiom report](checks/lean-audit.txt)
+[Draft 19 on Zenodo](https://doi.org/10.5281/zenodo.25380849) · [Draft 18](https://doi.org/10.5281/zenodo.25378090) · [Lean theorem](lean/DoubleFactorial/Classification.lean) · [Axiom report](checks/lean-audit.txt)
 
-[中文预稿](prime-cube-18.md) · [Lean 4](#lean-4-verification) · [Finite checks](#reproducing-the-finite-checks)
+[第 19 稿 PDF](Perfect-Powers-Adjacent-to-Double-Factorials-v19.pdf) · [中文全文](prime-cube-19.md) · [LaTeX](Perfect-Powers-Adjacent-to-Double-Factorials-v19.tex) · [Lean 4](#lean-4-verification) · [Finite checks](#reproducing-the-finite-checks)
 
 **研究预稿，尚未同行评审。** Lean 4 已在四项显式外部估计的前提下证明全部正整数范围内恰有五组解。工程已完成全部有限排除，其中部分使用 `native_decide`。四项外部估计本身尚未在本工程内证明。
 
@@ -25,9 +25,15 @@ The proposed list has four double factorials and five triples. All occur with $x
 
 **Status.** This is a preliminary, AI-assisted research note. The proof uses the spectral estimates in [Hotta, Propositions 4.2 and 4.3](https://hexagonmath.org/pdf/2612.02559v1). Appendix A compares their parameters with [Tariolle, Proposition 2](https://arxiv.org/html/2612.26449v1). The draft has not undergone independent peer review. Lean proves the full implication from four stated hypotheses to the five-triple classification. The Python and C++ programs reproduce finite checks independently.
 
+## Changes in Draft 19
+
+The revision credits Ulas (2012, Table 3) for the four square indices and explains how the odd-multiple layers adapt Hotta’s estimates to double factorials. It expands the citations, separates prior results from the contributions of this paper and identifies each external input to the Lean proof. The five triples are unchanged.
+
+The PDF cites [the exact verification snapshot](https://github.com/MIHUKUAKU/double-factorial-powers/tree/5354fdcdd2bb865a033384e2256e09d1847a029c). The original [Draft 18 archive](https://doi.org/10.5281/zenodo.25378090) remains available.
+
 ## Contents
 
-- [Draft in Chinese](prime-cube-18.md). Sections 1–5 cover the double factorial problem. Appendix B separately studies powerful values of sums and differences of two ordinary factorials.
+- [Draft 19 in Chinese](prime-cube-19.md). Sections 1–5 cover the double factorial problem. Appendix B separately studies powerful values of sums and differences of two ordinary factorials.
 - [Lean project](lean/). The [entry point](lean/DoubleFactorial.lean) imports the classification theorem. The [audit](lean/Audit.lean) prints key theorem statements, hypotheses and axiom dependencies.
 - [Python checks](check-prime-cube-18.py). Rational bounds, odd exponents and the two-factorial search.
 - [C++ checks](check-double-factorial-18.cpp). Square residues for the odd and even double factorials below the analytic cutoffs.
