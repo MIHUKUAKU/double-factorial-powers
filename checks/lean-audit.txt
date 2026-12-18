@@ -1,0 +1,116 @@
+def DoubleFactorial.Classification : Prop :=
+∀ (x y k : ℕ), 1 ≤ x → 2 ≤ y → 2 ≤ k → (Adjacent x (y ^ k) ↔ Listed x y k)
+@[reducible] def DoubleFactorial.Listed : ℕ → ℕ → ℕ → Prop :=
+fun x y k =>
+  x = 3 ∧ y = 2 ∧ k = 2 ∨ x = 4 ∧ y = 3 ∧ k = 2 ∨ x = 5 ∧ y = 4 ∧ k = 2 ∨ x = 5 ∧ y = 2 ∧ k = 4 ∨ x = 6 ∧ y = 7 ∧ k = 2
+DoubleFactorial.PowerGap.classification_256 {x y k : ℕ} (hx : x ≤ 256) (hy : 2 ≤ y) (hk : 2 ≤ k) :
+  Adjacent x (y ^ k) ↔ Listed x y k
+'DoubleFactorial.PowerGap.classification_256' depends on axioms: [propext, Quot.sound]
+DoubleFactorial.PowerGap.classification_iff_above256 :
+  Classification ↔ ∀ (x b p : ℕ), 257 ≤ x → 2 ≤ b → Nat.Prime p → ¬Adjacent x (b ^ p)
+'DoubleFactorial.PowerGap.classification_iff_above256' depends on axioms: [propext, Classical.choice, Quot.sound]
+DoubleFactorial.minus_square (x y : ℕ) (hy : 2 ≤ y) : x.doubleFactorial ≠ y ^ 2 + 1
+'DoubleFactorial.minus_square' depends on axioms: [propext, Quot.sound]
+DoubleFactorial.passesEuler_all {x y : ℕ} {ms : List ℕ} (hm : ∀ m ∈ ms, Nat.Prime m ∧ m ≠ 2)
+  (h : x.doubleFactorial + 1 = y ^ 2) : (ms.all fun m => passesEuler m x) = true
+'DoubleFactorial.passesEuler_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+DoubleFactorial.selected_log_bound {s : Finset ℕ} {n x k y : ℕ} (hn : 0 < n) (hx : x = 2 * n ∨ x = 2 * n - 1)
+  (hy : 2 ≤ y) (hk : Nat.Prime k) (hodd : Odd k) (hp : ∀ p ∈ s, Nat.Prime p) (ho : ∀ p ∈ s, Odd p)
+  (hgood : ∀ p ∈ s, ¬k ∣ p * (p - 1)) (heq : y ^ k = x.doubleFactorial + 1 ∨ y ^ k + 1 = x.doubleFactorial)
+  (hF : Real.log ↑x.doubleFactorial ≤ ↑n * Real.log (↑n + 1)) :
+  ∑ p ∈ s, (1 / ↑p - 1 / ↑n) * Real.log ↑p ≤ Real.log (↑n + 1) / ↑k + Real.log 3 / ↑n
+'DoubleFactorial.selected_log_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+DoubleFactorial.no_large_prime_below_10000 {x y k : ℕ} (hx : 256 < x) (hn : (x + 1) / 2 < 10000) (hy : 2 ≤ y)
+  (hk : Nat.Prime k) (h11 : 11 ≤ k) : ¬Adjacent x (y ^ k)
+'DoubleFactorial.no_large_prime_below_10000' depends on axioms: [propext, Classical.choice, Quot.sound]
+def DoubleFactorial.SquareSpectral : (ℕ → ℝ) → Prop :=
+fun E =>
+  ∀ (B d : ℕ),
+    1 ≤ B →
+      d = 1 ∨ d = 2 →
+        B.Coprime (B + d) →
+          (B + d) ^ 2 ≤ 9 * (B * (B + d)) → 69e-3 * Real.log ↑(B * (B + d)) < E (B * (B + d)) + 2 / 3 * Real.log ↑d + 20
+def DoubleFactorial.PowerSpectral : (ℕ → ℝ) → Prop :=
+fun V => ∀ (F y k : ℕ), 1 ≤ F → 2 ≤ y → 5 ≤ k → F + 1 = y ^ k ∨ F = y ^ k + 1 → 946e-4 * Real.log ↑F < V F + 20
+structure DoubleFactorial.WeightBounds (E V : ℕ → ℝ) : Prop
+number of parameters: 2
+fields:
+  DoubleFactorial.WeightBounds.even : ∀ (n : ℕ), 100000 ≤ n → E ((2 * n).doubleFactorial / 4) ≤ 0.736 * 1.01624 * ↑n
+  DoubleFactorial.WeightBounds.odd : ∀ (n : ℕ), 100000000 ≤ n → E (2 * n - 1).doubleFactorial ≤ 0.622 * (2 * ↑n - 1)
+  DoubleFactorial.WeightBounds.high : ∀ (x : ℕ),
+      100000000 ≤ (x + 1) / 2 → V x.doubleFactorial ≤ 0.829 * 1.01624 * (2 * ↑((x + 1) / 2))
+constructor:
+  DoubleFactorial.WeightBounds.mk {E V : ℕ → ℝ}
+    (even : ∀ (n : ℕ), 100000 ≤ n → E ((2 * n).doubleFactorial / 4) ≤ 0.736 * 1.01624 * ↑n)
+    (odd : ∀ (n : ℕ), 100000000 ≤ n → E (2 * n - 1).doubleFactorial ≤ 0.622 * (2 * ↑n - 1))
+    (high : ∀ (x : ℕ), 100000000 ≤ (x + 1) / 2 → V x.doubleFactorial ≤ 0.829 * 1.01624 * (2 * ↑((x + 1) / 2))) :
+    WeightBounds E V
+def DoubleFactorial.CubeTheta : Prop :=
+∀ (n : ℕ), 10000 ≤ n → 0.47 * ↑n ≤ ∑ p ∈ cubeSet n, Real.log ↑p
+DoubleFactorial.large_square_cutoff {E V : ℕ → ℝ} (hs : SquareSpectral E) (hw : WeightBounds E V) (x y : ℕ) (hy : 2 ≤ y)
+  (eq : x.doubleFactorial + 1 = y ^ 2) : (∃ n, x = 2 * n ∧ n < 100000) ∨ ∃ n, x = 2 * n + 1 ∧ n + 1 < 100000000
+'DoubleFactorial.large_square_cutoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+DoubleFactorial.high_power_cutoff {E V : ℕ → ℝ} (hp : PowerSpectral V) (hw : WeightBounds E V) (x y k : ℕ) (hy : 2 ≤ y)
+  (hk : 5 ≤ k) (eq : x.doubleFactorial + 1 = y ^ k ∨ x.doubleFactorial = y ^ k + 1) : (x + 1) / 2 < 100000000
+'DoubleFactorial.high_power_cutoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+DoubleFactorial.cube_cutoff (hθ : CubeTheta) (h0 : 3.09 ≤ ∑ p ∈ cubeSet 10000, (1 / ↑p - 1 / 10000) * Real.log ↑p)
+  {x y : ℕ} (hy : 2 ≤ y) (hadj : Adjacent x (y ^ 3)) : (x + 1) / 2 < 10000
+'DoubleFactorial.cube_cutoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+DoubleFactorial.high_rhs_lt {n k : ℕ} (hn : 10000 ≤ n) (hu : n < 100000000) (hk : 5 ≤ k) :
+  Real.log (↑n + 1) / ↑k + Real.log 3 / ↑n < 18.5 / ↑(min k 17) + 1e-3
+'DoubleFactorial.high_rhs_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+structure DoubleFactorial.Layers.RS : Prop
+number of parameters: 0
+fields:
+  DoubleFactorial.Layers.RS.upper : ∀ (x : ℕ), 0 < x → Layers.theta x ≤ 1.01624 * ↑x
+  DoubleFactorial.Layers.RS.lower : ∀ (x : ℕ), 7481 ≤ x → 0.98 * ↑x ≤ Layers.theta x
+constructor:
+  DoubleFactorial.Layers.RS.mk (upper : ∀ (x : ℕ), 0 < x → Layers.theta x ≤ 1.01624 * ↑x)
+    (lower : ∀ (x : ℕ), 7481 ≤ x → 0.98 * ↑x ≤ Layers.theta x) : Layers.RS
+structure DoubleFactorial.RR : Prop
+number of parameters: 0
+fields:
+  DoubleFactorial.RR.small : ∀ (n : ℕ), 10000 ≤ n → n ≤ 10 ^ 10 → ↑n / 2 - 2.072 * √↑n ≤ theta32 n
+  DoubleFactorial.RR.large : ∀ (n : ℕ), 10 ^ 10 ≤ n → ↑n / 2 - 4560e-6 * ↑n / 2 ≤ theta32 n
+constructor:
+  DoubleFactorial.RR.mk (small : ∀ (n : ℕ), 10000 ≤ n → n ≤ 10 ^ 10 → ↑n / 2 - 2.072 * √↑n ≤ theta32 n)
+    (large : ∀ (n : ℕ), 10 ^ 10 ≤ n → ↑n / 2 - 4560e-6 * ↑n / 2 ≤ theta32 n) : RR
+DoubleFactorial.Layers.weights (rs : Layers.RS) : WeightBounds (Hotta.W Hotta.E) (Hotta.W Hotta.V)
+'DoubleFactorial.Layers.weights' depends on axioms: [propext, Classical.choice, Quot.sound]
+DoubleFactorial.cubeTheta_of_RR (h : RR) : CubeTheta
+'DoubleFactorial.cubeTheta_of_RR' depends on axioms: [propext, Classical.choice, Quot.sound]
+DoubleFactorial.PrimeWeights.high : HighWindow
+'DoubleFactorial.PrimeWeights.high' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ PrimeWeights.testBound._native.native_decide.ax_1_2,
+ PrimeWeights.testBound._native.native_decide.ax_1_3,
+ PrimeWeights.testBound._native.native_decide.ax_1_4,
+ PrimeWeights.testBound._native.native_decide.ax_1_5,
+ PrimeWeights.testBound._native.native_decide.ax_1_6]
+DoubleFactorial.oddWindowVerified : OddWindow
+'DoubleFactorial.oddWindowVerified' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ OddWalk.allPrime._native.native_decide.ax_1_1,
+ OddWalk.covered._native.native_decide.ax_1_1,
+ OddWalk.empty._native.native_decide.ax_1_1]
+DoubleFactorial.classification_relative (rs : Layers.RS) (rr : RR) (hs : SquareSpectral (Hotta.W Hotta.E))
+  (hp : PowerSpectral (Hotta.W Hotta.V)) : Classification
+'DoubleFactorial.classification_relative' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ OddWalk.allPrime._native.native_decide.ax_1_1,
+ OddWalk.covered._native.native_decide.ax_1_1,
+ OddWalk.empty._native.native_decide.ax_1_1,
+ PrimeWeights.cubeInitial._native.native_decide.ax_1_1,
+ PrimeWeights.testBound._native.native_decide.ax_1_2,
+ PrimeWeights.testBound._native.native_decide.ax_1_3,
+ PrimeWeights.testBound._native.native_decide.ax_1_4,
+ PrimeWeights.testBound._native.native_decide.ax_1_5,
+ PrimeWeights.testBound._native.native_decide.ax_1_6,
+ ResidueSieve.smallPrime._native.native_decide.ax_1_1,
+ ResidueSieve.smallPrime._native.native_decide.ax_1_2,
+ ResidueSieve.smallPrime._native.native_decide.ax_1_3,
+ ResidueSieve.smallPrime._native.native_decide.ax_1_4,
+ SquareWindow.plus._native.native_decide.ax_1_1]

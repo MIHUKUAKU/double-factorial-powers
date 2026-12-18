@@ -33,3 +33,16 @@ open DoubleFactorial
 #print axioms DoubleFactorial.cube_cutoff
 #check high_rhs_lt
 #print axioms DoubleFactorial.high_rhs_lt
+
+#print DoubleFactorial.Layers.RS
+#print DoubleFactorial.RR
+#check Layers.weights
+#print axioms DoubleFactorial.Layers.weights
+#check cubeTheta_of_RR
+#print axioms DoubleFactorial.cubeTheta_of_RR
+#check PrimeWeights.high
+#print axioms DoubleFactorial.PrimeWeights.high
+#check oddWindowVerified
+#print axioms DoubleFactorial.oddWindowVerified
+#check classification_relative
+#print axioms DoubleFactorial.classification_relative

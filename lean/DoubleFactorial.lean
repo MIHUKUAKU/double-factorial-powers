@@ -1,12 +1,9 @@
-import DoubleFactorial.PowerGap256
-import DoubleFactorial.Modulo
-import DoubleFactorial.Consequences
-import DoubleFactorial.Midrange
+import DoubleFactorial.Classification
 
 /-!
 # Perfect powers adjacent to double factorials
 
-The unrestricted statement is `DoubleFactorial.Classification`.
-This snapshot proves the bounded classification and gives explicit
-reductions for larger indices. See `Audit.lean` for the precise scope.
+The full classification follows from four explicit literature inputs in
+`DoubleFactorial.classification_relative`. See Audit.lean for the assumptions
+and the native computation dependencies of the finite checks.
 -/

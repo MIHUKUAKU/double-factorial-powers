@@ -9,3 +9,8 @@ rev = "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
 
 [[lean_lib]]
 name = "DoubleFactorial"
+
+# Only the arithmetic loop needs native compilation. It imports Init alone.
+[[lean_lib]]
+name = "OddWalk"
+precompileModules = true
