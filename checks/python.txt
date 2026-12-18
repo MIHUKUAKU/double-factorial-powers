@@ -1,0 +1,14 @@
+E,V score and slope checks passed. Odd coefficient 807610004177/1299065625000 0.6216853010616765
+cube primes 616 integral lower bound 3.226657238807674
+k>=5 lower bound 4.172616650905424 worst k 5
+parity 0 small residual (n,k) pairs 199 largest n 225
+parity 1 small residual (n,k) pairs 15 largest n 7
+3 2 -1 4 {2: 2}
+3 2 1 8 {2: 3}
+5 4 1 144 {2: 4, 3: 2}
+8 6 -1 39600 {2: 4, 3: 2, 5: 2, 11: 1}
+9 6 1 363600 {2: 4, 3: 2, 5: 2, 101: 1}
+12 10 1 482630400 {2: 8, 3: 4, 5: 2, 7: 2, 19: 1}
+13 10 -1 6223392000 {2: 8, 3: 4, 5: 3, 7: 4}
+tested triples 117318 candidates 7 powerful 4
+All checks passed.
